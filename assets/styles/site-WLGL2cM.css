@@ -519,3 +519,7 @@ html[data-theme=dark] .themeb .i-sun { display: block; } html[data-theme=dark] .
 ul.svc { list-style: none; padding: 0; }
 @media (max-width: 860px) { .slide__vis.phonevis { aspect-ratio: auto; } .phone { width: min(240px, 70%); } }
 .phone__top.logo img { width: 110px; height: auto; }
+
+/* The tagline (owner, 28 Dec 2026) */
+.tagline { margin: 6px 0 0; font-size: 17px; font-weight: 900; color: var(--ink); }
+.tagline .o { color: var(--o-text); }

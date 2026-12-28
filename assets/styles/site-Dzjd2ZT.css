@@ -521,5 +521,5 @@ ul.svc { list-style: none; padding: 0; }
 .phone__top.logo img { width: 110px; height: auto; }
 
 /* The tagline (owner, 28 Dec 2026) */
-.tagline { margin: 6px 0 0; font-size: 17px; font-weight: 900; color: var(--ink); }
+.tagline { margin: 6px 0 0; font-size: 14px; font-weight: 900; color: var(--ink); white-space: nowrap; }
 .tagline .o { color: var(--o-text); }

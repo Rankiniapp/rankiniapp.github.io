@@ -9,6 +9,15 @@
   <url><loc>https://rankiniapp.github.io/about-us</loc><priority>0.6</priority></url>
   <url><loc>https://rankiniapp.github.io/contact-us</loc><priority>0.6</priority></url>
   <url><loc>https://rankiniapp.github.io/support</loc><priority>0.6</priority></url>
+  <url><loc>https://rankiniapp.github.io/bus-operators/join</loc><priority>0.7</priority></url>
+  <url><loc>https://rankiniapp.github.io/free-water</loc><priority>0.8</priority></url>
+  <url><loc>https://rankiniapp.github.io/invite</loc><priority>0.6</priority></url>
+  <url><loc>https://rankiniapp.github.io/routes</loc><priority>0.8</priority></url>
+  <url><loc>https://rankiniapp.github.io/routes/newtown-to-harare</loc><priority>0.8</priority></url>
+  <url><loc>https://rankiniapp.github.io/routes/harare-to-newtown</loc><priority>0.8</priority></url>
+  <url><loc>https://rankiniapp.github.io/routes/cape-town-to-harare</loc><priority>0.5</priority></url>
+  <url><loc>https://rankiniapp.github.io/routes/durban-to-harare</loc><priority>0.5</priority></url>
+  <url><loc>https://rankiniapp.github.io/routes/port-elizabeth-to-harare</loc><priority>0.5</priority></url>
   <url><loc>https://rankiniapp.github.io/legal/terms</loc><priority>0.3</priority></url>
   <url><loc>https://rankiniapp.github.io/legal/privacy</loc><priority>0.3</priority></url>
   <url><loc>https://rankiniapp.github.io/legal/cookies</loc><priority>0.3</priority></url>

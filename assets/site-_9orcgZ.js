@@ -120,3 +120,25 @@ if (supportForm) {
         out.innerHTML = '<b>Your email app is opening</b>Press send there. No email app? Write to rankiniapp@gmail.com, or message us on WhatsApp.';
     });
 }
+
+// Invite and share: the phone's share sheet where there is one, else copy the link; copy the ready message.
+const shareOut = document.getElementById('share-out');
+const say = (t) => { if (shareOut) shareOut.textContent = t; };
+document.querySelectorAll('[data-share]').forEach((b) => {
+    b.hidden = false;
+    b.addEventListener('click', async () => {
+        const data = { title: 'Rankini', text: b.dataset.shareText, url: b.dataset.shareUrl };
+        if (navigator.share) {
+            try { await navigator.share(data); } catch (e) { /* closed */ }
+            return;
+        }
+        try { await navigator.clipboard.writeText(`${data.text} ${data.url}`); say('Copied. Paste it into your chat.'); } catch (e) { say(data.url); }
+    });
+});
+document.querySelectorAll('[data-copy]').forEach((b) => {
+    b.hidden = false;
+    b.addEventListener('click', async () => {
+        const text = document.getElementById(b.dataset.copy).textContent.trim();
+        try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy the message'; }, 2000); } catch (e) { /* select it */ }
+    });
+});

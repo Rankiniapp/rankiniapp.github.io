@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /app
+Disallow: /admin
+Disallow: /cookies/
+
+Sitemap: https://rankiniapp.github.io/sitemap.xml

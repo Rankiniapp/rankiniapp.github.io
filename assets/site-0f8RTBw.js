@@ -147,3 +147,18 @@ document.querySelectorAll('[data-copy]').forEach((b) => {
         try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy the message'; }, 2000); } catch (e) { /* select it */ }
     });
 });
+
+// Find your bus: filter the list as the passenger types.
+document.querySelectorAll('[data-busfind]').forEach((f) => {
+    f.hidden = false;
+    const q = f.querySelector('input');
+    const items = [...document.querySelectorAll('#bus-list [data-bus]')];
+    const none = document.getElementById('bus-none');
+    const norm = (v) => v.toLowerCase().replace(/[^a-z0-9]/g, '');
+    q.addEventListener('input', () => {
+        const v = norm(q.value);
+        let shown = 0;
+        items.forEach((li) => { li.hidden = v !== '' && !norm(li.dataset.bus).includes(v); if (!li.hidden) shown++; });
+        none.hidden = shown > 0;
+    });
+});

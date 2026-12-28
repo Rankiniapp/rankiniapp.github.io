@@ -7,3 +7,5 @@ web app design prototypes on sample data. Rankini is not live here.
 - Web app: https://rankiniapp.github.io/app/ (switch roles and user stages in the top bar)
 
 More demos: https://reggiete.github.io/demos/
+
+To refresh the website from the app, see `tools/export_site.py`.

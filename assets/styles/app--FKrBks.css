@@ -254,4 +254,53 @@ form.inline{display:contents}
 .badgecard{text-align:center;break-inside:avoid}
 .badgecard__qr svg{width:200px;height:200px}
 .badgecard__url{word-break:break-all}
+/* The meal ticket page (R15 MT4) and the caterer's page (MT9) */
+.allergy{color:light-dark(#A02B1C,#F4A397);font-weight:700}
+.mlist a.li{color:inherit;text-decoration:none}
+.mcounts{margin:4px 0 8px;padding-left:18px}
+.mqr svg{display:block;width:220px;height:220px;margin:8px auto;border-radius:8px}
 @media print{.top,.noprint,.toast{display:none!important}.badgecard{border:1px solid #000;box-shadow:none}}
+
+/* Full-page app (28 Dec 2026): a real header like the launch site's, and no boxed card: the page itself scrolls. */
+.top{background:color-mix(in srgb,var(--card) 94%,transparent);color:var(--ink);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top__bar{min-height:64px;padding:8px max(3vw,20px);gap:20px}
+.top .logo{margin-right:auto}.top .logo img{display:block;height:26px;width:auto}
+.top .logo .wm-white{display:none}
+:root[data-theme=dark] .top .logo .wm-white{display:block}:root[data-theme=dark] .top .logo .wm-black{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .top .logo .wm-white{display:block}:root:not([data-theme=light]) .top .logo .wm-black{display:none}}
+.top__nav{display:flex;gap:24px}
+.top__nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:10px 0;border-bottom:2px solid transparent}
+.top__nav a:hover{color:var(--acct)}.top__nav a[aria-current=page]{color:var(--acct);border-bottom-color:var(--acc)}
+.top__end{display:flex;align-items:center;gap:10px}
+.top__me{display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:4px 12px 4px 4px;border-radius:999px;border:1.5px solid var(--line)}
+.top__me:hover,.top__me[aria-current=page]{border-color:var(--acc)}
+.av.sm{width:32px;height:32px;font-size:14px}
+.top .themeb{color:var(--ink);border-color:var(--line)}
+.pvbar{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:6px max(3vw,20px);background:var(--dk);color:#C9C1BA;font-size:13px}
+.pvbar__note{margin-right:auto;font-weight:700;white-space:nowrap}
+.pvbar .pvsel{min-height:32px;font-size:13px;padding:4px 10px}
+@media (max-width:759px){.top__nav{display:none}.top__who{display:none}.top__me{padding:2px;border:0}}
+
+.app.solo{max-width:none;margin:0;padding:0;gap:0}
+.capp{max-width:none;margin:0;border:0;border-radius:0;height:auto;min-height:calc(100dvh - var(--hdr,64px));overflow:visible;background:var(--card)}
+.cbody{overflow:visible;padding:28px max(3vw,20px) 56px}
+.sheet{position:fixed;z-index:50}
+.sticky{bottom:0}
+.stk{top:var(--hdr,64px)}
+@media (min-width:760px){
+ /* the header carries the tabs on wider screens; the tab bar is for phones */
+ .capp{grid-template-columns:minmax(0,1fr)}.ctabs{display:none}
+ .cbody,.capp .cbody{grid-column:1;padding:36px max(3vw,40px) 64px}
+ .stk{top:var(--hdr,64px)}
+}
+@media (max-width:759px){
+ .ctabs{position:fixed;left:0;right:0;bottom:0;z-index:40}
+ .capp:not(.nonav) .cbody{padding-bottom:110px}
+}
+@media (max-width:560px){.capp{margin:0;min-height:calc(100dvh - var(--hdr,64px))}.cbody{padding:20px 16px 40px}.stk{top:var(--hdr,64px)}}
+@media (max-width:560px){.pvbar__note span{display:none}}
+/* Header boxed like the launch site's: its contents line up with the page's content column (.cin, 1000px). */
+.top__bar,.pvbar__in{max-width:calc(1000px + 2*max(3vw,40px));margin:0 auto;padding-left:max(3vw,40px);padding-right:max(3vw,40px)}
+.pvbar{display:block;padding:0}.pvbar__in{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding-top:6px;padding-bottom:6px}
+@media (max-width:759px){.top__bar,.pvbar__in{padding-left:max(3vw,20px);padding-right:max(3vw,20px)}}
+@media (max-width:560px){.top__bar,.pvbar__in{padding-left:16px;padding-right:16px}}

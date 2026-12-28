@@ -12,6 +12,8 @@
   <url><loc>https://rankiniapp.github.io/bus-operators/join</loc><priority>0.7</priority></url>
   <url><loc>https://rankiniapp.github.io/free-water</loc><priority>0.8</priority></url>
   <url><loc>https://rankiniapp.github.io/invite</loc><priority>0.6</priority></url>
+  <url><loc>https://rankiniapp.github.io/contribute</loc><priority>0.5</priority></url>
+  <url><loc>https://rankiniapp.github.io/apps</loc><priority>0.5</priority></url>
   <url><loc>https://rankiniapp.github.io/routes</loc><priority>0.8</priority></url>
   <url><loc>https://rankiniapp.github.io/routes/newtown-to-harare</loc><priority>0.8</priority></url>
   <url><loc>https://rankiniapp.github.io/routes/harare-to-newtown</loc><priority>0.8</priority></url>

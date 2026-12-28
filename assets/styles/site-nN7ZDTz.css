@@ -496,3 +496,26 @@ html[data-theme=dark] .themeb .i-sun { display: block; } html[data-theme=dark] .
 .rcard__acts { display: flex; gap: 16px; margin-top: auto; font-weight: 800; }
 .rcard__acts a { color: var(--o-text); }
 .linkbtn { background: none; border: 0; padding: 0; font: inherit; font-weight: 800; color: var(--o-text); text-decoration: underline; cursor: pointer; }
+
+/* Contribute: what you can suggest */
+.idea-list { list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.idea-list li { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border: 2px solid var(--ink); border-radius: 16px; }
+.idea-list b { font-size: 17px; font-weight: 900; }
+.idea-list span { color: var(--mut); font-size: 15px; }
+@media (max-width: 600px) { .idea-list { grid-template-columns: minmax(0, 1fr); } }
+
+/* Apps coming soon: a drawn phone */
+.phonevis { display: grid; place-items: center; background: linear-gradient(160deg, var(--o) 0%, var(--o-dark) 100%); padding: 28px 0; }
+.phone { position: relative; width: min(280px, 80%); aspect-ratio: 9 / 18; border-radius: 38px; background: var(--paper); border: 10px solid #0A0A0A; box-shadow: 0 24px 50px rgba(0,0,0,.3); padding: 18px 14px; display: flex; flex-direction: column; gap: 10px; overflow: hidden; }
+.phone__top { display: flex; justify-content: center; padding: 6px 0 8px; }
+.phone__top img { width: 110px; height: auto; }
+.phone__card { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 14px; background: var(--soft); color: var(--ink); }
+.phone__card small { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--o-text); }
+.phone__card b { font-size: 14px; font-weight: 900; line-height: 1.2; }
+.phone__card span { font-size: 12px; color: var(--mut); }
+.phone__card--o { background: var(--o); }
+.phone__card--o small, .phone__card--o span, .phone__card--o b { color: var(--o-ink); }
+.phone__soon { position: absolute; top: 46%; left: -36px; right: -36px; transform: rotate(-12deg); background: #0A0A0A; color: #fff; text-align: center; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; padding: 10px 0; font-size: 15px; }
+ul.svc { list-style: none; padding: 0; }
+@media (max-width: 860px) { .slide__vis.phonevis { aspect-ratio: auto; } .phone { width: min(240px, 70%); } }
+.phone__top.logo img { width: 110px; height: auto; }

@@ -102,24 +102,29 @@ document.addEventListener('keydown', (e) => {
   menus.forEach((m) => { if (m.open) { m.open = false; m.querySelector('summary').focus(); } });
 });
 
-// Support: "Write to us" opens the visitor's email app with the message, as the site sends no email itself.
-const supportForm = document.getElementById('support-form');
-if (supportForm) {
-    supportForm.addEventListener('submit', (e) => {
+// Forms that write to us (Support, Contribute) open the visitor's email app with the message, as the site sends
+// no email itself. data-subject names the form; required fields must be filled; the other fields go in the body.
+document.querySelectorAll('form[data-mailto]').forEach((form) => {
+    form.addEventListener('submit', (e) => {
         e.preventDefault();
-        const out = document.getElementById('s-out');
-        const f = supportForm.elements;
-        if (!f.name.value.trim() || !f.message.value.trim()) {
+        const out = form.querySelector('.result');
+        const missing = [...form.querySelectorAll('[required]')].some((f) => !f.value.trim());
+        if (missing) {
             out.className = 'result bad';
-            out.innerHTML = '<b>Almost there</b>Add your name and a message.';
+            out.innerHTML = '<b>Almost there</b>Fill in the fields marked as needed.';
             return;
         }
-        const body = `${f.message.value.trim()}\n\nName: ${f.name.value.trim()}` + (f.whatsapp.value.trim() ? `\nWhatsApp: ${f.whatsapp.value.trim()}` : '');
-        window.location.href = `mailto:rankiniapp@gmail.com?subject=${encodeURIComponent('Support: ' + f.topic.value)}&body=${encodeURIComponent(body)}`;
+        const f = form.elements;
+        const extra = [...form.querySelectorAll('input[name], select[name]:not([name=topic])')]
+            .filter((i) => i.value.trim())
+            .map((i) => `${form.querySelector(`label[for="${i.id}"]`)?.textContent.replace(/ \(optional\)$/, '') || i.name}: ${i.value.trim()}`);
+        const body = `${f.message.value.trim()}\n\n${extra.join('\n')}`.trim();
+        const subject = `${form.dataset.subject}: ${f.topic.value}`;
+        window.location.href = `${form.dataset.mailto}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         out.className = 'result ok';
         out.innerHTML = '<b>Your email app is opening</b>Press send there. No email app? Write to rankiniapp@gmail.com, or message us on WhatsApp.';
     });
-}
+});
 
 // Invite and share: the phone's share sheet where there is one, else copy the link; copy the ready message.
 const shareOut = document.getElementById('share-out');

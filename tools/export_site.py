@@ -12,14 +12,7 @@ OUT, PUB = sys.argv[1], sys.argv[2]
 PAGES = ['/', '/back-to-school', '/parcels', '/runner', '/bus-operators', '/about-us', '/contact-us', '/support', '/faq',
          '/legal/terms', '/legal/privacy', '/legal/cookies', '/legal/disclaimer']
 
-DEMO_HEAD = open(os.path.join(os.path.dirname(__file__), 'demo_head.html')).read()
-DEMO_STRIP = ('<div class="demo-strip" role="note" aria-label="Demo notice"><b>DEMO</b><span>Preview of the Rankini '
-              'launch website. Rankini is not live here yet.</span><nav aria-label="Demo pages"><a href="/" aria-current=page>'
-              'Website</a> <a href="/app/">Web app</a> <a href="https://reggiete.github.io/demos/">All demos</a> '
-              '<a href="https://reggiete.github.io/">Regis Tembachako</a></nav></div>\n')
-DEMO_FOOT = ('<a class="demo-chip" href="https://reggiete.github.io/demos/" title="This is a demo: a preview of the '
-             'Rankini launch website">DEMO</a>\n'
-             '<script>(function(){var c=document.getElementById("cookie");if(!c)return;'
+DEMO_FOOT = ('<script>(function(){var c=document.getElementById("cookie");if(!c)return;'
              'if(document.cookie.indexOf("rk-cookie=1")>-1){c.remove();return}'
              'c.addEventListener("submit",function(){document.cookie="rk-cookie=1;path=/;max-age=31536000;samesite=lax"})})();</script>\n')
 
@@ -48,10 +41,6 @@ for page in PAGES:
     html = re.sub(r'\s*<link[^>]*/_wdt/[^>]*>', '', html)
     html = html.replace('<meta name="robots" content="index, follow, max-image-preview:large">',
                         '<meta name="robots" content="noindex">')
-    html = html.replace('</head>', DEMO_HEAD + '</head>', 1)
-    html = re.sub(r'(<body[^>]*>\n?)', lambda m: m.group(1) + DEMO_STRIP, html, count=1)
-    if page != '/':
-        html = html.replace(' aria-current=page>Website</a>', '>Website</a>')
     html = html.replace('</body>', DEMO_FOOT + '</body>', 1)
     assert '_wdt' not in html and 'sfwdt' not in html and 'nonce="' not in html and '127.0.0.1' not in html, page
     collect(html)
